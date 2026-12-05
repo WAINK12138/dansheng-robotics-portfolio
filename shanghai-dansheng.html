@@ -192,7 +192,9 @@ a.source:hover {background:var(--soft)}
 @media(max-width:385px){.mast-inner{gap:8px}.mast-inner nav{gap:8px}.brand-divider{margin:0 4px}.theme{width:30px;height:30px}.shot-label{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-.research-hero {padding:clamp(23px,3vw,38px) 0 clamp(14px,2vw,24px)}
+.research-hero {display:grid;align-items:center;min-height:clamp(370px,72svh,810px);padding:clamp(25px,5vw,64px) 0}
+.scroll-entry {display:inline-flex;align-items:center;gap:.6em;margin-top:24px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--body);font-size:14px;font-weight:600}
+.scroll-entry:hover {border-color:var(--accent);color:var(--accent)}
 .research-hero h1 {margin:7px 0 0;font-size:clamp(47px,5.4vw,74px);line-height:1.2}
 .research-hero h1 span {margin:0}
 .research-subtitle {margin:8px 0 0;font-size:clamp(23px,2.5vw,36px);line-height:1.4;color:var(--ink);letter-spacing:-.045em;font-weight:750}
@@ -236,11 +238,25 @@ a.source:hover {background:var(--soft)}
 .hardware-block {min-width:0}
 .playback-bar {position:sticky;top:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin:16px 0 22px;padding:11px 0;background:var(--surface);border-block:1px solid var(--line)}
 .playback-bar button,.attach-clip {min-height:36px;padding:5px 11px;border:1px solid var(--line);border-radius:7px;color:var(--body);background:var(--surface);font-weight:600;font-size:14px}
-#hardware-play-all:not(:disabled),#hardware-local-toggle[aria-pressed=true] {background:var(--tone);border-color:var(--tone);color:var(--surface)}
+#hardware-local-toggle[aria-pressed=true] {background:var(--tone);border-color:var(--tone);color:var(--surface)}
 .playback-bar button:disabled {color:var(--muted);background:var(--soft);cursor:default}
 .playback-bar button:not(:disabled):hover,.attach-clip:hover {border-color:var(--tone)}
 #hardware-play-status {margin-inline-start:auto;font-size:13px;color:var(--muted)}
 #hardware-local-hint {flex-basis:100%;margin:0;font-size:13px;line-height:1.5;color:var(--body)}
+#hardware-play-status:empty {display:none}
+#motion-showcase {margin:0 0 clamp(22px,3vw,34px);scroll-margin-top:76px}
+.showcase-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.1vw,14px)}
+.showcase-tile {min-width:0;margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.showcase-tile video {width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;display:block;background:var(--soft)}
+.showcase-tile figcaption {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:9px 12px;color:var(--ink)}
+.showcase-tile figcaption a {font-size:15px;font-weight:650;text-underline-offset:3px}
+.showcase-tile figcaption a:hover {text-decoration:underline;color:var(--tone)}
+.showcase-tile figcaption span {font-size:12px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-reveal {opacity:0;transform:translateY(15px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.25,1)}
+ .scroll-reveal.in-view,.scroll-reveal:focus-within,.hardware-feature.scroll-reveal:target {opacity:1;transform:none}
+}
+@media print{.scroll-reveal{opacity:1;transform:none}}
 .hardware-group+.hardware-group {margin-top:30px}
 .hardware-group-title {display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--tone);font-size:15px;font-weight:700}
 .hardware-group-title::after {content:"";height:1px;flex:1;background:var(--line)}
@@ -315,6 +331,12 @@ a.source:hover {background:var(--soft)}
  .playback-bar {gap:5px 6px;margin:12px 0 16px;padding:8px 0}
  .playback-bar button {font-size:13px;min-height:37px;padding:5px 7px}
  #hardware-play-status {flex-basis:100%;margin:0}
+ #motion-showcase {scroll-margin-top:80px}
+ .showcase-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .showcase-tile:first-child {grid-column:1 / -1}
+ .showcase-tile:first-child video {max-height:clamp(125px,22svh,205px)}
+ .showcase-tile figcaption {padding:6px 8px}
+ .showcase-tile figcaption a {font-size:13px}
  .sim-summary small {display:block;margin:1px 0 0}.simulation summary {padding:12px 10px}
  .demo-strip {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.demo-strip .shot{height:clamp(64px,19vw,112px)}.demo-strip .shot:nth-child(3){display:block}
  .demo-strip .shot-label{font-size:12px;left:4px;bottom:4px}.sim-toggle{font-size:12px}
@@ -339,6 +361,8 @@ a.source:hover {background:var(--soft)}
       <div class="shell">
         <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
         <h1 id="page-title"><span>上海旦生</span></h1>
+        <p class="hero-abstract">NOVA5 机械臂的抓取、清洁与搭建，以及小车采集图像的处理与标注。</p>
+        <a class="scroll-entry" href="#hardware">浏览机械臂实机功能 <span aria-hidden="true">↓</span></a>
       </div>
     </header>
     <section class="shell track" id="arm" data-cat="arm" aria-labelledby="arm-title">
@@ -348,12 +372,27 @@ a.source:hover {background:var(--soft)}
           <h2 id="arm-title">机械臂实机功能</h2>
         </div>
         <div class="playback-bar" role="group" aria-label="录像播放控制">
-            <button type="button" id="hardware-play-all" disabled>同时播放</button>
-            <button type="button" id="hardware-pause-all" disabled>全部暂停</button>
-            <button type="button" id="hardware-local-toggle" aria-pressed="false">预览本地录像</button>
-            <span id="hardware-play-status" aria-live="polite">实机录像与 GUI 录屏待补。</span>
-            <p id="hardware-local-hint" hidden>在需要对照的卡片中选择录像，再点「同时播放」。所选文件仅在当前浏览器中预览。</p>
-        </div><section class="hardware-group" aria-labelledby="hardware-group-1">
+          <button type="button" id="hardware-motion-toggle" aria-pressed="false">暂停自动播放</button>
+          <button type="button" id="hardware-local-toggle" aria-pressed="false">预览本地录像</button>
+          <span id="hardware-play-status" aria-live="polite">进入视区的画面会静音播放。</span>
+          <p id="hardware-local-hint" hidden>在功能卡片中选择录像，可在当前浏览器预览。</p>
+        </div>
+        <section id="motion-showcase" aria-label="机械臂功能动态预览">
+          <div class="showcase-grid"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="illustration">
+              <video controls muted loop playsinline preload="none" width="960" height="540"
+                aria-label="分类抓取 · 流程示意" poster="media/showcase/sorting.jpg" src="media/showcase/sorting.mp4"></video>
+              <figcaption><a href="#arm-sorting">分类抓取</a><span>流程示意</span></figcaption>
+            </figure><figure class="showcase-tile" data-feature="arm-countertop" data-media-kind="illustration">
+              <video controls muted loop playsinline preload="none" width="960" height="540"
+                aria-label="台面擦拭 · 流程示意" poster="media/showcase/wiping.jpg" src="media/showcase/wiping.mp4"></video>
+              <figcaption><a href="#arm-countertop">台面擦拭</a><span>流程示意</span></figcaption>
+            </figure><figure class="showcase-tile" data-feature="arm-blocks" data-media-kind="illustration">
+              <video controls muted loop playsinline preload="none" width="960" height="540"
+                aria-label="按图搭积木 · 流程示意" poster="media/showcase/blocks.jpg" src="media/showcase/blocks.mp4"></video>
+              <figcaption><a href="#arm-blocks">按图搭积木</a><span>流程示意</span></figcaption>
+            </figure></div>
+        </section>
+        <section class="hardware-group" aria-labelledby="hardware-group-1">
             <h3 class="hardware-group-title" id="hardware-group-1">作业与互动</h3>
             <div class="feature-grid"><article id="arm-sorting" class="hardware-feature" aria-labelledby="arm-sorting-title">
                 <h4 id="arm-sorting-title">视觉分类抓取</h4><p class="feature-description">腕部相机识别桌面物品，机械臂夹起选中的目标，放到该类别预先示教的位置。工作台支持指定类别、按队列抓取，也可以连续运行。</p>
@@ -1009,60 +1048,117 @@ else window.addEventListener('load', revealSimulationAnchor, {once:true});
 simulator.addEventListener('toggle', () => { if (!simulator.open) tourVideo.pause(); });
 
 const hardware = byId('hardware');
-const playAll = byId('hardware-play-all');
-const pauseAll = byId('hardware-pause-all');
+const motionToggle = byId('hardware-motion-toggle');
 const playStatus = byId('hardware-play-status');
 const previewToggle = byId('hardware-local-toggle');
 const previewHint = byId('hardware-local-hint');
 const previewFiles = new Map();
-const failedStarts = new Set();
-let playRequest = 0;
+const mediaGroups = [...hardware.querySelectorAll('#motion-showcase, .hardware-feature')];
+const visibleGroups = new Set();
+const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const automaticPauses = new WeakSet();
+const individualPauses = new WeakSet();
+const blocked = new WeakSet();
+let motionOverride;
 
-function hardwareVideos() {
-  return Array.from(hardware.querySelectorAll('.recording-slot video'));
+function motionEnabled() {
+  return motionOverride ?? !preference.matches;
 }
 
 function updatePlayback() {
-  const videos = hardwareVideos();
-  const failed = videos.filter(video => video.error || failedStarts.has(video)).length;
-  const playing = videos.filter(video => !video.paused && !video.ended && !video.error).length;
-  playAll.disabled = !videos.some(video => !video.error);
-  pauseAll.disabled = playing === 0;
-  let status = '实机录像与 GUI 录屏待补充';
-  if (videos.length) {
-    status = playing ? '正在播放 ' + playing + ' / ' + videos.length + ' 段' : '已载入 ' + videos.length + ' 段录像';
-    if (failed) status += '，' + failed + ' 段未能播放';
+  const enabled = motionEnabled();
+  motionToggle.textContent = enabled ? '暂停自动播放' : '开启自动播放';
+  motionToggle.setAttribute('aria-pressed', String(!enabled));
+  let rejected = false;
+  for (const group of visibleGroups) {
+    for (const video of group.querySelectorAll('video')) {
+      if (video.error || blocked.has(video)) rejected = true;
+    }
   }
-  if (playStatus.textContent !== status) playStatus.textContent = status;
+  const text = rejected ? '部分视频未能播放，可使用画面内的播放控件。' : '';
+  if (playStatus.textContent !== text) playStatus.textContent = text;
 }
 
-playAll.title = '从头同时播放各功能已载入的录像';
-playAll.addEventListener('click', async () => {
-  const request = ++playRequest;
-  failedStarts.clear();
-  const videos = hardwareVideos().filter(video => !video.error);
-  await Promise.allSettled(videos.map(async video => {
-    try {
-      video.currentTime = 0;
-      await video.play();
-    } catch {
-      if (request === playRequest && video.isConnected && video.paused) failedStarts.add(video);
+function applyPlayback(group) {
+  const active = visibleGroups.has(group) && !document.hidden && motionEnabled();
+  for (const video of group.querySelectorAll('video')) {
+    if (!active) {
+      if (!video.paused) {
+        automaticPauses.add(video);
+        video.pause();
+      }
+    } else if (video.paused && !video.error && !individualPauses.has(video)) {
+      // Each play request starts in the same observer callback for this group.
+      video.muted = true;
+      video.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        blocked.add(video);
+        updatePlayback();
+      });
     }
-  }));
+  }
+}
+
+function refreshMotion() {
+  mediaGroups.forEach(applyPlayback);
   updatePlayback();
+}
+motionToggle.addEventListener('click', () => {
+  motionOverride = !motionEnabled();
+  if (motionOverride) {
+    for (const video of hardware.querySelectorAll('video')) individualPauses.delete(video);
+  }
+  refreshMotion();
 });
-pauseAll.addEventListener('click', () => {
-  ++playRequest;
-  hardwareVideos().forEach(video => video.pause());
+preference.addEventListener('change', () => {
+  motionOverride = undefined;
+  refreshMotion();
+});
+document.addEventListener('visibilitychange', refreshMotion);
+window.addEventListener('pageshow', refreshMotion);
+hardware.addEventListener('pause', event => {
+  const video = event.target;
+  if (video.tagName !== 'VIDEO') return;
+  if (!automaticPauses.delete(video) && video.paused && !video.ended && !document.hidden) {
+    individualPauses.add(video);
+  }
+}, true);
+hardware.addEventListener('playing', event => {
+  individualPauses.delete(event.target);
+  blocked.delete(event.target);
   updatePlayback();
-});
-for (const name of ['play', 'playing', 'pause', 'ended', 'error', 'loadedmetadata']) {
-  hardware.addEventListener(name, event => {
-    const video = event.target;
-    if (video.tagName !== 'VIDEO') return;
-    if (name === 'playing') failedStarts.delete(video);
+}, true);
+hardware.addEventListener('error', updatePlayback, true);
+
+function setGroupVisible(group, visible) {
+  if (visible === visibleGroups.has(group)) return;
+  if (visible) visibleGroups.add(group);
+  else visibleGroups.delete(group);
+  group.classList.toggle('in-view', visible);
+  applyPlayback(group);
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      setGroupVisible(entry.target, entry.isIntersecting && entry.intersectionRatio >= 0.08);
+    }
     updatePlayback();
-  }, true);
+  }, {threshold: [0, 0.08], rootMargin: '0px 0px -3% 0px'});
+  for (const group of mediaGroups) {
+    group.classList.add('scroll-reveal');
+    observer.observe(group);
+  }
+} else {
+  const updateVisible = () => {
+    for (const group of mediaGroups) {
+      const rect = group.getBoundingClientRect();
+      setGroupVisible(group, rect.top < innerHeight && rect.bottom > 0);
+    }
+    updatePlayback();
+  };
+  window.addEventListener('scroll', updateVisible, {passive: true});
+  window.addEventListener('resize', updateVisible);
+  updateVisible();
 }
 
 const filePicker = document.createElement('input');
@@ -1091,16 +1187,14 @@ filePicker.addEventListener('change', () => {
   const slot = chosenSlot;
   const frame = slot.querySelector('.clip-frame');
   const previousVideo = frame.querySelector('video');
-  if (previousVideo) {
-    previousVideo.pause();
-    failedStarts.delete(previousVideo);
-  }
+  if (previousVideo) previousVideo.pause();
   if (previewFiles.has(slot)) URL.revokeObjectURL(previewFiles.get(slot));
   const url = URL.createObjectURL(file);
   previewFiles.set(slot, url);
   const video = document.createElement('video');
   video.controls = true;
   video.playsInline = true;
+  video.loop = true;
   video.defaultMuted = true;
   video.muted = true;
   video.preload = 'metadata';
@@ -1110,6 +1204,7 @@ filePicker.addEventListener('change', () => {
   const status = slot.querySelector('.pending');
   if (status) status.textContent = '本地预览';
   slot.querySelector('.attach-clip').textContent = '更换录像';
+  applyPlayback(slot.closest('.hardware-feature'));
   updatePlayback();
 });
 updatePlayback();
