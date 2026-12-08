@@ -237,15 +237,10 @@ a.source:hover {background:var(--soft)}
 .text-link:hover,.inline-link:hover,.gallery-link:hover {text-decoration:underline}
 #arm {width:min(1190px,calc(100% - 76px))}
 .hardware-block {min-width:0;scroll-margin-top:clamp(24px,4vw,64px)}
-.playback-bar {position:sticky;top:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:4px 0 clamp(30px,4.5vw,65px);padding:9px 0;color:var(--muted);background:var(--page)}
-.playback-bar button,.attach-clip {min-height:36px;padding:4px 0;color:var(--tone);font-weight:600;font-size:14px;text-underline-offset:4px}
-#hardware-local-toggle[aria-pressed=true] {text-decoration:underline}
-.playback-bar button:disabled {color:var(--muted);cursor:default}
-.playback-bar button:not(:disabled):hover,.attach-clip:hover {text-decoration:underline}
-#hardware-play-status {margin-inline-start:auto;font-size:13px;color:var(--muted)}
-#hardware-local-hint {flex-basis:100%;margin:0;font-size:13px;line-height:1.5;color:var(--body)}
-#hardware-play-status:empty {display:none}
-#motion-showcase {margin:0;scroll-margin-top:76px}
+#hardware-title {margin-bottom:clamp(20px,2.6vw,34px)}
+#hardware-play-status {margin:0;font-size:13px;color:var(--muted)}
+#hardware-play-status:not(:empty) {margin-bottom:16px}
+#motion-showcase {margin:0 0 clamp(28px,3vw,42px);scroll-margin-top:28px}
 .showcase-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
 .showcase-tile {min-width:0;margin:0}
 .showcase-tile video {width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;display:block;background:transparent;border-radius:6px}
@@ -254,24 +249,30 @@ a.source:hover {background:var(--soft)}
 .showcase-tile figcaption a:hover {text-decoration:underline;color:var(--tone)}
 .showcase-tile figcaption span {font-size:12px;color:var(--muted)}
 .showcase-grid-recordings {
- --portrait-height:clamp(192px,22vw,292px);
- grid-template-columns:repeat(6,minmax(0,1fr));
- gap:clamp(20px,2.6vw,34px);
- max-width:1064px;
- margin-inline:auto;
+ --portrait-height:clamp(254px,27.6vw,408px);
+ grid-template-columns:minmax(0,1fr);
+ gap:clamp(12px,1.5vw,20px);
 }
-.showcase-grid-recordings .showcase-tile {grid-column:span 2}
+.showcase-row-landscape {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(10px,1.4vw,17px);
+}
+.showcase-row-portrait {
+ display:flex;
+ justify-content:center;
+ align-items:flex-start;
+ gap:clamp(10px,1.25vw,16px);
+}
 .showcase-grid-recordings .showcase-tile video {aspect-ratio:auto}
-.showcase-grid-recordings .showcase-tile[data-orientation="portrait"] {
- justify-self:center;
- max-width:100%;
-}
-.showcase-grid-recordings .showcase-tile[data-orientation="portrait"] video {
+.showcase-grid-recordings .showcase-tile figcaption {padding:7px 0 0}
+.showcase-row-portrait .showcase-tile {flex:0 1 auto;max-width:100%}
+.showcase-row-portrait .showcase-tile video {
  width:auto;
  height:var(--portrait-height);
  max-width:100%;
 }
-.showcase-grid-recordings .showcase-tile[data-orientation="portrait"] figcaption {
+.showcase-row-portrait .showcase-tile figcaption {
  justify-content:center;
 }
 @media(prefers-reduced-motion:no-preference){
@@ -298,7 +299,6 @@ a.source:hover {background:var(--soft)}
 .clip-frame video[data-orientation="portrait"] {
  width:auto;height:clamp(160px,22vw,245px);max-width:100%;aspect-ratio:auto;background:transparent;
 }
-.attach-clip {margin-top:8px;min-height:32px;font-size:13px}
 .filming-notes {color:var(--body);font-size:14px;margin:10px 0 0}
 .filming-notes summary {width:fit-content;cursor:pointer;color:var(--tone);text-underline-offset:3px}
 .filming-notes summary:hover {text-decoration:underline}
@@ -353,19 +353,17 @@ a.source:hover {background:var(--soft)}
  .hardware-feature {scroll-margin-top:88px}.feature-description {font-size:14px;margin-bottom:11px}
  .hardware-feature .recording-slot {scroll-margin-top:88px}
  .hardware-feature .pending {margin-left:0}
- .playback-bar {gap:5px 18px;margin:6px 0 32px;padding:6px 0}
- .playback-bar button {font-size:13px;min-height:39px;padding:6px 0}
- #hardware-play-status {flex-basis:100%;margin:0}
- #motion-showcase {scroll-margin-top:80px}
- .showcase-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .showcase-tile:first-child {grid-column:1 / -1}
- .showcase-tile:first-child video {max-height:clamp(125px,22svh,205px)}
+ #motion-showcase {scroll-margin-top:16px}
+ .showcase-grid:not(.showcase-grid-recordings) {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .showcase-grid > .showcase-tile:first-child {grid-column:1 / -1}
+ .showcase-grid > .showcase-tile:first-child video {max-height:clamp(125px,22svh,205px)}
  .showcase-grid-recordings {
-  --portrait-height:clamp(146px,45vw,184px);
-  gap:16px 12px;
+  --portrait-height:clamp(156px,50vw,238px);
+  gap:12px;
  }
- .showcase-grid-recordings .showcase-tile[data-orientation="landscape"]:not(:first-child) {grid-column:span 3}
- .showcase-grid-recordings .showcase-tile:first-child video {max-height:none}
+ .showcase-row-landscape {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .showcase-row-landscape .showcase-tile:first-child {grid-column:1 / -1}
+ .showcase-row-portrait {gap:8px}
  .showcase-tile figcaption {padding:6px 0}
  .showcase-tile figcaption a {font-size:13px}
  .sim-summary small {display:block;margin:1px 0 0}.simulation summary {padding:14px 0}
@@ -403,7 +401,7 @@ a.source:hover {background:var(--soft)}
           <p>观看 NOVA5 分类投放物品、擦拭台面、刷洗坐圈、倒茶，以及按图搭建和逐层叠高积木。</p>
         </header>
         <section id="motion-showcase" aria-label="机械臂功能动态预览">
-          <div class="showcase-grid showcase-grid-recordings"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
+          <div class="showcase-grid showcase-grid-recordings"><div class="showcase-row showcase-row-landscape"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
                 aria-label="分类抓取 · 实机录像" poster="media/hardware/arm-sorting-physical.jpg?v=a9badf988832" src="media/hardware/arm-sorting-physical.mp4?v=71f7b1e54888"></video>
               <figcaption><a href="#arm-sorting">分类抓取</a><span>实机录像</span></figcaption>
@@ -415,7 +413,7 @@ a.source:hover {background:var(--soft)}
               <video controls muted loop playsinline preload="none" width="568" height="320"
                 aria-label="坐圈刷洗与擦拭 · 实机录像" poster="media/hardware/arm-seat-physical.jpg?v=2ae343f30a73" src="media/hardware/arm-seat-physical.mp4?v=c8bad9d26ad4"></video>
               <figcaption><a href="#arm-seat">坐圈刷洗与擦拭</a><span>实机录像</span></figcaption>
-            </figure><figure class="showcase-tile" data-feature="arm-pour" data-media-kind="physical" data-orientation="portrait">
+            </figure></div><div class="showcase-row showcase-row-portrait"><figure class="showcase-tile" data-feature="arm-pour" data-media-kind="physical" data-orientation="portrait">
               <video controls muted loop playsinline preload="none" width="320" height="568"
                 aria-label="沏茶倒水 · 实机录像" poster="media/hardware/arm-pour-physical.jpg?v=372d687a35a7" src="media/hardware/arm-pour-physical.mp4?v=417c7342f3d4"></video>
               <figcaption><a href="#arm-pour">沏茶倒水</a><span>实机录像</span></figcaption>
@@ -427,14 +425,9 @@ a.source:hover {background:var(--soft)}
               <video controls muted loop playsinline preload="none" width="540" height="960"
                 aria-label="积木叠高 · 实机录像" poster="media/hardware/arm-tower-physical.jpg?v=c1dde7600c93" src="media/hardware/arm-tower-physical.mp4?v=f7febd67d296"></video>
               <figcaption><a href="#arm-tower">积木叠高</a><span>实机录像</span></figcaption>
-            </figure></div>
+            </figure></div></div>
         </section>
-        <div class="playback-bar" role="group" aria-label="录像播放控制">
-          <button type="button" id="hardware-motion-toggle" aria-pressed="false">暂停自动播放</button>
-          <button type="button" id="hardware-local-toggle" aria-pressed="false">预览本地录像</button>
-          <span id="hardware-play-status" aria-live="polite">进入视区的画面会静音播放。</span>
-          <p id="hardware-local-hint" hidden>在下方功能中选择录像，即可在当前浏览器预览。</p>
-        </div>
+        <p id="hardware-play-status" aria-live="polite"></p>
         <section class="hardware-group" aria-labelledby="hardware-group-1">
             <h3 class="hardware-group-title" id="hardware-group-1">作业与互动</h3>
             <div class="feature-grid"><article id="arm-sorting" class="hardware-feature" aria-labelledby="arm-sorting-title">
@@ -442,11 +435,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-sorting-physical" data-slot="hardware-video" data-media-kind="physical" id="hardware-video">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="视觉分类抓取 · 实机录像" data-showcase-source="arm-sorting"></video></div>
-                  <button class="attach-clip" type="button" aria-label="选择视觉分类抓取的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-sorting-gui" data-slot="gui" data-media-kind="gui" id="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择视觉分类抓取的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让取料区和两个分类放置位同时入镜，拍下机械臂把不同物品分别放到对应位置。</dd><dt>GUI 录屏</dt><dd>录下腕部画面中的识别框、选中的类别和对应放置位，再跟随日志看完一次抓放。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="grasp" aria-haspopup="dialog">NOVA5 视觉抓取工作台</button></div></article><article id="arm-countertop" class="hardware-feature" aria-labelledby="arm-countertop-title">
@@ -454,11 +445,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-countertop-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="台面水渍擦拭 · 实机录像" data-showcase-source="arm-countertop"></video></div>
-                  <button class="attach-clip" type="button" aria-label="选择台面水渍擦拭的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-countertop-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择台面水渍擦拭的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>从斜上方拍清水渍和毛巾的位置，记录机械臂取毛巾、移到水渍上方并沿路线擦拭。</dd><dt>GUI 录屏</dt><dd>在清洁页同时放大腕部画面和任务状态，展示水渍轮廓、生成的擦拭路线及覆盖进度。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="cleaning" aria-haspopup="dialog">NOVA5 台面与坐圈清洁</button></div></article><article id="arm-seat" class="hardware-feature" aria-labelledby="arm-seat-title">
@@ -466,11 +455,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-seat-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="坐圈刷洗与擦拭 · 实机录像" data-showcase-source="arm-seat"></video></div>
-                  <button class="attach-clip" type="button" aria-label="选择坐圈刷洗与擦拭的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-seat-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择坐圈刷洗与擦拭的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让坐圈和工具架同时入镜，拍下刷子沿圈面移动、放回刷子，以及换毛巾擦拭的过程。</dd><dt>GUI 录屏</dt><dd>录下「先刷后擦」策略，保留坐圈识别轮廓、工具切换提示和两段路线的覆盖进度。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="cleaning" aria-haspopup="dialog">NOVA5 台面与坐圈清洁</button></div></article><article id="arm-pour" class="hardware-feature" aria-labelledby="arm-pour-title">
@@ -478,11 +465,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-pour-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="320" height="568" data-orientation="portrait" aria-label="沏茶倒水 · 实机录像" data-showcase-source="arm-pour"></video></div>
-                  <button class="attach-clip" type="button" aria-label="选择沏茶倒水的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-pour-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择沏茶倒水的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>侧拍取杯与接水容器，连续拍清夹杯、倾倒和放杯，让杯口与水流同时可见。</dd><dt>GUI 录屏</dt><dd>在「沏茶」页展示四个已记录的点位、倒水停留时间和任务状态，保留运行时的腕部视角。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="pour" aria-haspopup="dialog">四点示教沏茶</button></div></article><article id="arm-tower" class="hardware-feature" aria-labelledby="arm-tower-title">
@@ -490,11 +475,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-tower-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="540" height="960" data-orientation="portrait" aria-label="积木叠高 · 实机录像" data-showcase-source="arm-tower"></video></div>
-                  <button class="attach-clip" type="button" aria-label="选择积木叠高的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-tower-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择积木叠高的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>固定侧面机位，让散块和底座同时入镜，连续拍下相邻两层的取料和落位。</dd><dt>GUI 录屏</dt><dd>展示使用的取料方式。使用视觉取料时，录下腕部清点画面、选中的方块和层数变化。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="stack" aria-haspopup="dialog">叠高挑战与按图搭建</button></div></article><article id="arm-blocks" class="hardware-feature" aria-labelledby="arm-blocks-title">
@@ -502,11 +485,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-blocks-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="216" height="480" data-orientation="portrait" aria-label="按图搭积木 · 实机录像" data-showcase-source="arm-blocks"></video></div>
-                  <button class="attach-clip" type="button" aria-label="选择按图搭积木的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-blocks-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择按图搭积木的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>从正面拍下底层横向排布和上一层的落位，最后让镜头对准与图纸同方向的成品。</dd><dt>GUI 录屏</dt><dd>展示所选图纸、取料布局和当前放置的格号，保留从一层切换到下一层的过程。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="stack" aria-haspopup="dialog">叠高挑战与按图搭建</button></div></article><article id="arm-gestures" class="hardware-feature" aria-labelledby="arm-gestures-title">
@@ -514,11 +495,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-gestures-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择问候与舞蹈的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-gestures-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择问候与舞蹈的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>把整条机械臂放进画面，拍一段点头或摆手，再录一组能看清节奏变化的连续舞步。</dd><dt>GUI 录屏</dt><dd>展示当前编排、选中的舞姿及循环区间，录下实机执行时模型跟随关节反馈的画面。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="gesture" aria-haspopup="dialog">点头、摆手与舞蹈</button></div></article></div></section><section class="hardware-group" aria-labelledby="hardware-group-2">
@@ -528,11 +507,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-manual-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择手动操控与夹爪的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-manual-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择手动操控与夹爪的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>同时拍到手柄和末端，让观众看清一次短距离点动、一次姿态调整和夹爪开合。</dd><dt>GUI 录屏</dt><dd>录下手柄控制模式、步长，以及操作前后变化的关节角和末端位姿。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="manual" aria-haspopup="dialog">手柄、拖拽与工位调试</button></div></article><article id="arm-calibration" class="hardware-feature" aria-labelledby="arm-calibration-title">
@@ -540,11 +517,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-calibration-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择相机、手眼与 TCP 标定的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-calibration-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择相机、手眼与 TCP 标定的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>标定板固定后拍下机械臂换姿采样。另拍一小段夹爪从不同角度对准同一参考点的过程。</dd><dt>GUI 录屏</dt><dd>分别录下角点检测、图像与位姿配对样本，以及 TCP 对点采集和求解结果。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="calibration" aria-haspopup="dialog">相机与手眼标定</button><button type="button" data-project="tcp" aria-haspopup="dialog">工具中心点 TCP 标定</button></div></article><article id="arm-capture" class="hardware-feature" aria-labelledby="arm-capture-title">
@@ -552,11 +527,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-capture-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择双相机示教采集的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-capture-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择双相机示教采集的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>拍下操作者用手柄完成一段动作，让观众能对照桌面相机和腕部相机各自看到的内容。</dd><dt>GUI 录屏</dt><dd>从开始录制切到双画面同步回看，标记一处裁剪边界，最后展示选中片段的导出结果。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="demo" aria-haspopup="dialog">双相机示教采集</button></div></article><article id="arm-multiview" class="hardware-feature" aria-labelledby="arm-multiview-title">
@@ -564,11 +537,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-multiview-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择多视角训练采图的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-multiview-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择多视角训练采图的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让目标物保持不动，拍下腕部相机从一个已记录视角移动到另一个视角。</dd><dt>GUI 录屏</dt><dd>展示采集点列表、自动采集进度，以及两个不同视角保存下来的图像。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="multiview" aria-haspopup="dialog">实机多视角训练采图</button></div></article><article id="arm-act" class="hardware-feature" aria-labelledby="arm-act-title">
@@ -576,11 +547,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-act-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择ACT 清洁策略推理的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-act-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择ACT 清洁策略推理的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>拍摄一段由策略驱动的机械臂动作，让工具、工作面和夹爪同时可见。</dd><dt>GUI 录屏</dt><dd>在「ACT 推理」页录下双相机输入和「真机执行」状态，让预测更新与同一时刻的机械臂动作对应。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="act" aria-haspopup="dialog">ACT 清洁策略推理</button></div></article><article id="arm-voice" class="hardware-feature" aria-labelledby="arm-voice-title">
@@ -588,11 +557,9 @@ a.source:hover {background:var(--soft)}
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-voice-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择语音任务控制的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-voice-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
-                  <button class="attach-clip" type="button" aria-label="选择语音任务控制的GUI 录屏" hidden>选择录像</button>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>保留现场声音，录下「小诺，和大家说你好」与机械臂点头的完整过程。</dd><dt>GUI 录屏</dt><dd>同步录下语音转写、识别出的任务、执行状态和播报，让一句指令的处理过程可见。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="voice" aria-haspopup="dialog">语音任务调度</button></div></article></div></section>
@@ -1091,11 +1058,7 @@ else window.addEventListener('load', revealSimulationAnchor, {once:true});
 simulator.addEventListener('toggle', () => { if (!simulator.open) tourVideo.pause(); });
 
 const hardware = byId('hardware');
-const motionToggle = byId('hardware-motion-toggle');
 const playStatus = byId('hardware-play-status');
-const previewToggle = byId('hardware-local-toggle');
-const previewHint = byId('hardware-local-hint');
-const previewFiles = new Map();
 const mediaGroups = [...hardware.querySelectorAll('#motion-showcase, .hardware-feature')];
 const showcaseSources = new Map(
   [...hardware.querySelectorAll('#motion-showcase [data-feature]')].map(tile => [tile.dataset.feature, tile.querySelector('video')])
@@ -1105,16 +1068,8 @@ const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const automaticPauses = new WeakSet();
 const individualPauses = new WeakSet();
 const blocked = new WeakSet();
-let motionOverride;
-
-function motionEnabled() {
-  return motionOverride ?? !preference.matches;
-}
 
 function updatePlayback() {
-  const enabled = motionEnabled();
-  motionToggle.textContent = enabled ? '暂停自动播放' : '开启自动播放';
-  motionToggle.setAttribute('aria-pressed', String(!enabled));
   let rejected = false;
   for (const group of visibleGroups) {
     for (const video of group.querySelectorAll('video')) {
@@ -1127,7 +1082,7 @@ function updatePlayback() {
 
 function applyPlayback(group) {
   const visible = visibleGroups.has(group);
-  const active = visible && !document.hidden && motionEnabled();
+  const active = visible && !document.hidden && !preference.matches;
   for (const video of group.querySelectorAll('video')) {
     if (video.dataset.showcaseSource && !video.hasAttribute('src')) {
       if (!visible) continue;
@@ -1157,17 +1112,7 @@ function refreshMotion() {
   mediaGroups.forEach(applyPlayback);
   updatePlayback();
 }
-motionToggle.addEventListener('click', () => {
-  motionOverride = !motionEnabled();
-  if (motionOverride) {
-    for (const video of hardware.querySelectorAll('video')) individualPauses.delete(video);
-  }
-  refreshMotion();
-});
-preference.addEventListener('change', () => {
-  motionOverride = undefined;
-  refreshMotion();
-});
+preference.addEventListener('change', refreshMotion);
 document.addEventListener('visibilitychange', refreshMotion);
 window.addEventListener('pageshow', refreshMotion);
 hardware.addEventListener('pause', event => {
@@ -1214,54 +1159,6 @@ if ('IntersectionObserver' in window) {
   window.addEventListener('resize', updateVisible);
   updateVisible();
 }
-
-const filePicker = document.createElement('input');
-filePicker.type = 'file';
-filePicker.accept = 'video/*,.mp4,.webm,.mov,.m4v';
-filePicker.hidden = true;
-hardware.append(filePicker);
-let chosenSlot;
-
-previewToggle.addEventListener('click', () => {
-  const active = previewToggle.getAttribute('aria-pressed') !== 'true';
-  previewToggle.setAttribute('aria-pressed', String(active));
-  previewHint.hidden = !active;
-  for (const button of hardware.querySelectorAll('.attach-clip')) button.hidden = !active;
-});
-hardware.addEventListener('click', event => {
-  const button = event.target.closest('.attach-clip');
-  if (!button) return;
-  chosenSlot = button.closest('.recording-slot');
-  filePicker.value = '';
-  filePicker.click();
-});
-filePicker.addEventListener('change', () => {
-  const file = filePicker.files[0];
-  if (!file || !chosenSlot) return;
-  const slot = chosenSlot;
-  const frame = slot.querySelector('.clip-frame');
-  const previousVideo = frame.querySelector('video');
-  if (previousVideo) previousVideo.pause();
-  if (previewFiles.has(slot)) URL.revokeObjectURL(previewFiles.get(slot));
-  const url = URL.createObjectURL(file);
-  previewFiles.set(slot, url);
-  const video = document.createElement('video');
-  video.controls = true;
-  video.playsInline = true;
-  video.loop = true;
-  video.defaultMuted = true;
-  video.muted = true;
-  video.preload = 'metadata';
-  video.setAttribute('aria-label', slot.closest('article').querySelector('h4').textContent + ' · ' + file.name);
-  video.src = url;
-  frame.replaceChildren(video);
-  const status = slot.querySelector('.pending');
-  if (status) status.textContent = '本地预览';
-  slot.querySelector('.attach-clip').textContent = '更换录像';
-  applyPlayback(slot.closest('.hardware-feature'));
-  updatePlayback();
-});
-updatePlayback();
 
 for (const link of document.querySelectorAll('[data-filter-group]')) {
   link.addEventListener('click', () => {
