@@ -249,7 +249,7 @@ a.source:hover {background:var(--soft)}
 .showcase-tile figcaption a:hover {text-decoration:underline;color:var(--tone)}
 .showcase-tile figcaption span {font-size:12px;color:var(--muted)}
 .showcase-grid-recordings {
- --portrait-height:clamp(254px,27.6vw,408px);
+ --portrait-height:clamp(254px,min(27.6vw,44svh),408px);
  grid-template-columns:minmax(0,1fr);
  gap:clamp(12px,1.5vw,20px);
 }
@@ -273,6 +273,7 @@ a.source:hover {background:var(--soft)}
  max-width:100%;
 }
 .showcase-row-portrait .showcase-tile figcaption {
+ contain:inline-size;
  justify-content:center;
 }
 @media(prefers-reduced-motion:no-preference){
