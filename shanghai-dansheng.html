@@ -263,7 +263,6 @@ a.source:hover {background:var(--soft)}
 .showcase-grid-recordings .showcase-tile {grid-column:span 2}
 .showcase-grid-recordings .showcase-tile video {aspect-ratio:auto}
 .showcase-grid-recordings .showcase-tile[data-orientation="portrait"] {
- grid-column:span 3;
  justify-self:center;
  max-width:100%;
 }
@@ -363,10 +362,9 @@ a.source:hover {background:var(--soft)}
  .showcase-tile:first-child video {max-height:clamp(125px,22svh,205px)}
  .showcase-grid-recordings {
   --portrait-height:clamp(146px,45vw,184px);
-  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px 12px;
  }
- .showcase-grid-recordings .showcase-tile:nth-child(n+2) {grid-column:auto}
+ .showcase-grid-recordings .showcase-tile[data-orientation="landscape"]:not(:first-child) {grid-column:span 3}
  .showcase-grid-recordings .showcase-tile:first-child video {max-height:none}
  .showcase-tile figcaption {padding:6px 0}
  .showcase-tile figcaption a {font-size:13px}
@@ -402,29 +400,33 @@ a.source:hover {background:var(--soft)}
       <div id="hardware" class="hardware-block">
         <header class="section-heading-open" id="hardware-title">
           <h2 id="arm-title">机械臂实机功能</h2>
-          <p>观看 NOVA5 在工位上分类投放物品、擦拭台面水渍、刷洗坐圈、倒茶和按图搭积木。</p>
+          <p>观看 NOVA5 分类投放物品、擦拭台面、刷洗坐圈、倒茶，以及按图搭建和逐层叠高积木。</p>
         </header>
         <section id="motion-showcase" aria-label="机械臂功能动态预览">
           <div class="showcase-grid showcase-grid-recordings"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
-                aria-label="分类抓取 · 实机录像" poster="media/hardware/arm-sorting-physical.jpg" src="media/hardware/arm-sorting-physical.mp4?v=71f7b1e54888"></video>
+                aria-label="分类抓取 · 实机录像" poster="media/hardware/arm-sorting-physical.jpg?v=a9badf988832" src="media/hardware/arm-sorting-physical.mp4?v=71f7b1e54888"></video>
               <figcaption><a href="#arm-sorting">分类抓取</a><span>实机录像</span></figcaption>
             </figure><figure class="showcase-tile" data-feature="arm-countertop" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
-                aria-label="台面水渍擦拭 · 实机录像" poster="media/hardware/arm-countertop-physical.jpg" src="media/hardware/arm-countertop-physical.mp4?v=88acddb8980d"></video>
+                aria-label="台面水渍擦拭 · 实机录像" poster="media/hardware/arm-countertop-physical.jpg?v=4156fe86d474" src="media/hardware/arm-countertop-physical.mp4?v=88acddb8980d"></video>
               <figcaption><a href="#arm-countertop">台面水渍擦拭</a><span>实机录像</span></figcaption>
             </figure><figure class="showcase-tile" data-feature="arm-seat" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
-                aria-label="坐圈刷洗与擦拭 · 实机录像" poster="media/hardware/arm-seat-physical.jpg" src="media/hardware/arm-seat-physical.mp4?v=c8bad9d26ad4"></video>
+                aria-label="坐圈刷洗与擦拭 · 实机录像" poster="media/hardware/arm-seat-physical.jpg?v=2ae343f30a73" src="media/hardware/arm-seat-physical.mp4?v=c8bad9d26ad4"></video>
               <figcaption><a href="#arm-seat">坐圈刷洗与擦拭</a><span>实机录像</span></figcaption>
             </figure><figure class="showcase-tile" data-feature="arm-pour" data-media-kind="physical" data-orientation="portrait">
               <video controls muted loop playsinline preload="none" width="320" height="568"
-                aria-label="沏茶倒水 · 实机录像" poster="media/hardware/arm-pour-physical.jpg" src="media/hardware/arm-pour-physical.mp4?v=417c7342f3d4"></video>
+                aria-label="沏茶倒水 · 实机录像" poster="media/hardware/arm-pour-physical.jpg?v=372d687a35a7" src="media/hardware/arm-pour-physical.mp4?v=417c7342f3d4"></video>
               <figcaption><a href="#arm-pour">沏茶倒水</a><span>实机录像</span></figcaption>
             </figure><figure class="showcase-tile" data-feature="arm-blocks" data-media-kind="physical" data-orientation="portrait">
               <video controls muted loop playsinline preload="none" width="216" height="480"
-                aria-label="按图搭积木 · 实机录像" poster="media/hardware/arm-blocks-physical.jpg" src="media/hardware/arm-blocks-physical.mp4?v=10f7e0274e49"></video>
+                aria-label="按图搭积木 · 实机录像" poster="media/hardware/arm-blocks-physical.jpg?v=de70faed65c3" src="media/hardware/arm-blocks-physical.mp4?v=f0cfe6e17963"></video>
               <figcaption><a href="#arm-blocks">按图搭积木</a><span>实机录像</span></figcaption>
+            </figure><figure class="showcase-tile" data-feature="arm-tower" data-media-kind="physical" data-orientation="portrait">
+              <video controls muted loop playsinline preload="none" width="540" height="960"
+                aria-label="积木叠高 · 实机录像" poster="media/hardware/arm-tower-physical.jpg?v=c1dde7600c93" src="media/hardware/arm-tower-physical.mp4?v=f7febd67d296"></video>
+              <figcaption><a href="#arm-tower">积木叠高</a><span>实机录像</span></figcaption>
             </figure></div>
         </section>
         <div class="playback-bar" role="group" aria-label="录像播放控制">
@@ -486,8 +488,8 @@ a.source:hover {background:var(--soft)}
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="pour" aria-haspopup="dialog">四点示教沏茶</button></div></article><article id="arm-tower" class="hardware-feature" aria-labelledby="arm-tower-title">
                 <h4 id="arm-tower-title">积木叠高</h4><p class="feature-description">通过腕部相机定位散放的方块，或从逐格示教的取料位取块。机械臂围绕同一个底座中心逐层叠放。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-tower-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
-                  <div class="clip-frame"></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="clip-frame"><video controls muted playsinline preload="none" width="540" height="960" data-orientation="portrait" aria-label="积木叠高 · 实机录像" data-showcase-source="arm-tower"></video></div>
                   <button class="attach-clip" type="button" aria-label="选择积木叠高的实机录像" hidden>选择录像</button>
                 </div><div class="recording-slot" data-recording="arm-tower-gui" data-slot="gui" data-media-kind="gui">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
